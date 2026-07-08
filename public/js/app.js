@@ -92,10 +92,21 @@ function renderUsers(users) {
         const actioncell = document.createElement("td");
         const editButton = document.createElement("button");
         editButton.textContent = "Edit";
+        editButton.addEventListener("click", function () {
+            console.log(user);
+        });
         actioncell.appendChild(editButton);
         row.appendChild(actioncell);
 
-        
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.addEventListener("click", function () {
+            console.log("Delete user with ID:", user.id);
+            // You can add your delete logic here, e.g., sending a DELETE request to the server.
+        });
+        actioncell.appendChild(deleteButton);
+        row.appendChild(actioncell);
     });
 
 }
