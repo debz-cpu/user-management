@@ -11,6 +11,8 @@ const tableBody = document.querySelector("#user-table tbody");
 
 const messageDiv = document.querySelector("#message");
 
+const table = document.querySelector("#user-table-body");
+
 function showMessage(message) {
     messageDiv.textContent = message;
 }
@@ -61,7 +63,12 @@ console.log(tableBody);
 async function loadUsers() {
     const response = await fetch("/api/users");
     const users = await response.json();
-    console.log(users);
+    renderUsers(users);
 }
 
 loadUsers();
+
+function renderUsers(users) {
+
+    comsole.log(users);
+}
