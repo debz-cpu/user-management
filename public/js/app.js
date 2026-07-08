@@ -21,8 +21,6 @@ function showMessage(message) {
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
-    console.log("Form submitted!");
-
     // Get the values from the form inputs
     const user = {
     firstName: firstnameInput.value,
@@ -31,29 +29,41 @@ form.addEventListener("submit", async function (event) {
     age: ageInput.value
     };
 
-    console.log(user);
-    // You can add your form submission logic here, e.g., sending data to the server or updating the table.
-    // Example: Sending data to the server using fetch
-    const response = await fetch("/api/users", {
-    method: "POST",headers: {"Content-Type": "application/json"},
-    body: JSON.stringify(user)
+    // Determine the URL and method based on whether we are creating or editing a user
+    let url;
+    let method;
+    if (editingUserId === null) {
+        url = "/api/users";
+        method = "POST";
+    } else {
+        url = `/api/users/${editingUserId}`;
+        method = "PUT";
+    }
+    const response = await fetch(url, {
+        method: method,
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(user)
     });
 
-    
     // Handle the response from the server
     const result = await response.json();
     if (response.ok) {
         showMessage(result.message);
+        editingUserId = null;
+
+        form.reset();
+
+        loadUsers();
     }else {
-        messageDiv.textContent = "Something went wrong.";
+        showMessage("Something went wrong.");
         console.log(result);
         
     }
-
 });
 
 // Add event listener for search input
-console.log(userForm);
 console.log(firstnameInput);
 console.log(lastnameInput);
 console.log(emailInput);
@@ -71,6 +81,7 @@ async function loadUsers() {
 loadUsers();
 
 function renderUsers(users) {
+    tableBody.innerHTML = ""; // Clear the table body before rendering
 
     users.forEach(function(user) {
 
@@ -84,7 +95,6 @@ function renderUsers(users) {
         emailCell.textContent = user.email;
         const ageCell = document.createElement("td");
         ageCell.textContent = user.age;
-
         row.appendChild(firstNameCell);
         row.appendChild(lastNameCell);
         row.appendChild(emailCell);
@@ -124,7 +134,7 @@ function renderUsers(users) {
                 showMessage(result.message);
                 loadUsers(); // Reload the users after deletion
             }else {
-                shwMessage(result.message);
+                showMessage(result.message);
             }
         });
         actioncell.appendChild(deleteButton);
