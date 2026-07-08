@@ -7,11 +7,10 @@ const lastnameInput = document.querySelector("#lastName");
 const emailInput = document.querySelector("#email");
 const ageInput = document.querySelector("#age");
 const searchInput = document.querySelector("#search");
-const tableBody = document.querySelector("#user-table tbody");
+
+const tableBody = document.querySelector("#user-table-body");
 
 const messageDiv = document.querySelector("#message");
-
-const table = document.querySelector("#user-table-body");
 
 function showMessage(message) {
     messageDiv.textContent = message;
@@ -70,5 +69,33 @@ loadUsers();
 
 function renderUsers(users) {
 
-    comsole.log(users);
+    users.forEach(function(user) {
+
+        const row = document.createElement("tr");
+
+        const firstNameCell = document.createElement("td");
+        firstNameCell.textContent = user.firstName;
+        const lastNameCell = document.createElement("td");
+        lastNameCell.textContent = user.lastName;
+        const emailCell = document.createElement("td");
+        emailCell.textContent = user.email;
+        const ageCell = document.createElement("td");
+        ageCell.textContent = user.age;
+
+        row.appendChild(firstNameCell);
+        row.appendChild(lastNameCell);
+        row.appendChild(emailCell);
+        row.appendChild(ageCell);
+
+        tableBody.appendChild(row);
+
+        const actioncell = document.createElement("td");
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        actioncell.appendChild(editButton);
+        row.appendChild(actioncell);
+
+        
+    });
+
 }
