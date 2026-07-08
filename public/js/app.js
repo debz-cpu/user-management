@@ -9,6 +9,8 @@ const ageInput = document.querySelector("#age");
 const searchInput = document.querySelector("#search");
 const tableBody = document.querySelector("#user-table tbody");
 
+const messageDiv = document.querySelector("#message");
+
 // Add event listener for form submission
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
@@ -32,7 +34,13 @@ form.addEventListener("submit", async function (event) {
     });
     // Handle the response from the server
     const result = await response.json();
-    console.log(result);
+    if (response.ok) {
+        messageDiv.textContent = result.message;
+    }else {
+        messageDiv.textContent = "Something went wrong.";
+        console.log(result);
+        
+    }
 
 });
 
@@ -44,4 +52,3 @@ console.log(emailInput);
 console.log(ageInput);
 console.log(searchInput);
 console.log(tableBody);
-
