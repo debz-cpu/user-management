@@ -9,8 +9,9 @@ const ageInput = document.querySelector("#age");
 const searchInput = document.querySelector("#search");
 
 const tableBody = document.querySelector("#user-table-body");
-
 const messageDiv = document.querySelector("#message");
+
+let editingUserId = null;
 
 function showMessage(message) {
     messageDiv.textContent = message;
@@ -37,6 +38,8 @@ form.addEventListener("submit", async function (event) {
     method: "POST",headers: {"Content-Type": "application/json"},
     body: JSON.stringify(user)
     });
+
+    
     // Handle the response from the server
     const result = await response.json();
     if (response.ok) {
@@ -89,11 +92,18 @@ function renderUsers(users) {
 
         tableBody.appendChild(row);
 
+        // Create action cell with Edit and Delete buttons
         const actioncell = document.createElement("td");
         const editButton = document.createElement("button");
         editButton.textContent = "Edit";
         editButton.addEventListener("click", function () {
-            console.log(user);
+
+            editingUserId = user.id;
+            firstnameInput.value = user.firstName;
+            lastnameInput.value = user.lastName;
+            emailInput.value = user.email;
+            ageInput.value = user.age;
+
         });
         actioncell.appendChild(editButton);
         row.appendChild(actioncell);
