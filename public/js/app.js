@@ -56,3 +56,12 @@ console.log(emailInput);
 console.log(ageInput);
 console.log(searchInput);
 console.log(tableBody);
+
+
+async function loadUsers() {
+    const response = await fetch("/api/users");
+    const users = await response.json();
+    console.log(users);
+}
+
+loadUsers();
