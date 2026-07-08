@@ -32,7 +32,13 @@ form.addEventListener("submit", async function (event) {
     });
     // Handle the response from the server
     const result = await response.json();
-    console.log(result);
+    if (response.ok) {
+        console.log("Success!");
+        console.log(result);
+    }else {
+        console.log("Something went wrong!");
+        console.log(result);
+    }
 
 });
 
