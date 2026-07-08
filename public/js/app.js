@@ -11,6 +11,10 @@ const tableBody = document.querySelector("#user-table tbody");
 
 const messageDiv = document.querySelector("#message");
 
+function showMessage(message) {
+    messageDiv.textContent = message;
+}
+
 // Add event listener for form submission
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
@@ -35,7 +39,7 @@ form.addEventListener("submit", async function (event) {
     // Handle the response from the server
     const result = await response.json();
     if (response.ok) {
-        messageDiv.textContent = result.message;
+        showMessage(result.message);
     }else {
         messageDiv.textContent = "Something went wrong.";
         console.log(result);
