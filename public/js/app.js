@@ -101,9 +101,21 @@ function renderUsers(users) {
 
         const deleteButton = document.createElement("button");
         deleteButton.textContent = "Delete";
-        deleteButton.addEventListener("click", function () {
-            console.log("Delete user with ID:", user.id);
-            // You can add your delete logic here, e.g., sending a DELETE request to the server.
+
+        deleteButton.addEventListener("click", async function () {
+            const confirmed = confirm(`Are you sure you want to delete this user ${user.firstName} ${user.lastName}?`);
+            if (!confirmed) {
+                // You can add your delete logic here, e.g., sending a DELETE request to the server.
+                return;
+            }
+            const response = await fetch(`/api/users/${user.id}`, { method: "DELETE" });
+            const result = await response.json();
+            if (response.ok) {
+                showMessage(result.message);
+                loadUsers(); // Reload the users after deletion
+            }else {
+                shwMessage(result.message);
+            }
         });
         actioncell.appendChild(deleteButton);
         row.appendChild(actioncell);
